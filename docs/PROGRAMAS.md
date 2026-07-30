@@ -8,8 +8,13 @@ el mapa mental de para qué sirve cada pieza.
 
 ## Proyectos de otra gente que uso tal cual (o casi)
 
-### Moonlit Shell
+### Moonlit Shell — de [Fi3w0](https://github.com/Fi3w0)
 **[github.com/Fi3w0/Moonlit-shell](https://github.com/Fi3w0/Moonlit-shell)**
+
+> [Fi3w0](https://github.com/Fi3w0) ha sido mi ayudante en todo este camino por
+> Linux, no sólo con el shell: montar este escritorio, entender Hyprland y
+> desatascar lo que se rompía por el camino ha sido en buena parte gracias a
+> esta persona. Gracias. 🔻
 
 La barra superior, los paneles (wifi, bluetooth, audio, calendario, portapapeles,
 energía, monitor del sistema, overview de ventanas) y los OSD del escritorio

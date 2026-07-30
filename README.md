@@ -10,6 +10,8 @@ CachyOS · Hyprland + Moonlit Shell · KDE Plasma · tema **rojinegro**: escarla
 ![KDE Plasma](https://img.shields.io/badge/Plasma-6.7-6e101f?style=flat-square)
 ![Licencia](https://img.shields.io/badge/config-MIT-2c1219?style=flat-square)
 
+Con la ayuda de [**Fi3w0**](https://github.com/Fi3w0) en todo este camino por Linux 🔻
+
 </div>
 
 ---
@@ -161,9 +163,23 @@ orhanix/
 Los verdes, amarillos y azules del ANSI se quedan en tonos Catppuccin a
 propósito: si tiño los 16 colores de rojo, los diffs y los logs dejan de leerse.
 
+## Agradecimientos
+
+### [**Fi3w0**](https://github.com/Fi3w0) 🔻
+
+Mi ayudante en todo este camino por Linux. No sólo es quien hace
+[Moonlit Shell](https://github.com/Fi3w0/Moonlit-shell), que es la barra y los
+paneles de este escritorio: me ha acompañado montando todo esto, resolviendo
+dudas y echando una mano cada vez que algo se rompía.
+
+Buena parte de que este escritorio exista y funcione es gracias a Fi3w0.
+Gracias de verdad. 🙏
+
+**→ [github.com/Fi3w0](https://github.com/Fi3w0)**
+
 ## Créditos
 
-Nada de esto lo he hecho todo yo. Lo importante:
+Y el resto de lo que no he hecho yo:
 
 - **[Moonlit Shell](https://github.com/Fi3w0/Moonlit-shell)** — la barra y los paneles del escritorio Hyprland
 - **[Quickshell](https://quickshell.org/)** — el motor QML sobre el que corre
