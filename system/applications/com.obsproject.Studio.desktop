@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=OBS Studio
+GenericName=Software de retransmisión/grabación
+Comment=Software de emisión en directo y grabación de código libre y abierto
+# NO usar nv-run: medido 2026-07-14. Con OBS en la NVIDIA la captura PipeWire no
+# puede importar el dmabuf de la iGPU AMD (glEGLImageTargetTexture2DOES falla) y
+# cae a copia lenta -> 5,5% de fotogramas perdidos. En AMD: 0,1%.
+# NVENC sigue usándose para codificar (ruta non-texture); el coste es despreciable.
+# LIBVA_DRIVER_NAME=radeonsi anula el nvidia global de plasma-workspace/env/nvidia.sh.
+Exec=env LIBVA_DRIVER_NAME=radeonsi obs
+Icon=com.obsproject.Studio
+Type=Application
+Categories=AudioVideo;Recorder;
+StartupWMClass=obs
+Terminal=false

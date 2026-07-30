@@ -1,0 +1,51 @@
+# Unidades systemd habilitadas — para reactivarlas a mano tras reinstalar.
+# Generado: 2026-07-30
+
+## sistema
+cachyos-iw-set-regdomain.path
+ananicy-cpp.service
+avahi-daemon.service
+bluetooth.service
+getty@.service
+iwd.service
+libvirtd.service
+NetworkManager-dispatcher.service
+NetworkManager-wait-online.service
+NetworkManager.service
+nvidia-hibernate.service
+nvidia-resume.service
+nvidia-suspend.service
+ollama.service
+plasmalogin.service
+power-profiles-daemon.service
+scx_loader.service
+switcheroo-control.service
+systemd-resolved.service
+systemd-timesyncd.service
+thermald.service
+ufw.service
+avahi-daemon.socket
+libvirtd-admin.socket
+libvirtd-ro.socket
+libvirtd.socket
+systemd-resolved-monitor.socket
+systemd-resolved-varlink.socket
+systemd-userdbd.socket
+virtlockd-admin.socket
+virtlockd.socket
+virtlogd-admin.socket
+virtlogd.socket
+remote-fs.target
+cachyos-rate-mirrors.timer
+fstrim.timer
+
+## usuario
+arch-update-tray.service
+gamemoded.service
+wireplumber.service
+xdg-user-dirs.service
+gnome-keyring-daemon.socket
+p11-kit-server.socket
+pipewire-pulse.socket
+pipewire.socket
+arch-update.timer

@@ -1,0 +1,6 @@
+# creado por KDE Plasma, Thu Jul 30 02:03:15 2026
+#
+include "/usr/share/themes/Breeze/gtk-2.0/gtkrc"
+
+gtk-theme-name="Breeze"
+

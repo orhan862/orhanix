@@ -1,0 +1,13 @@
+# Paquetes de AUR / externos (pacman -Qqem)
+# Restaurar:  paru -S --needed - < pacman-aur.txt
+# Generado: 2026-07-30
+awww-git
+eww
+glava
+linux-firmware-git
+obs-multi-rtmp
+obs-vertical-canvas
+oneko
+r2modman-appimage
+spotify
+spotube-bin

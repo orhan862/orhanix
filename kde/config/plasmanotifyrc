@@ -1,0 +1,15 @@
+[Applications][brave-browser]
+Seen=true
+
+[Applications][discord]
+Seen=true
+ShowPopupsInDndMode=true
+
+[Applications][firefox]
+Seen=true
+
+[Applications][timeshift-gtk]
+Seen=true
+
+[Applications][waydroid.com.android.vending]
+Seen=true

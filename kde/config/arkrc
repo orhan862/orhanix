@@ -1,0 +1,9 @@
+[ExtractDialog]
+DirHistory[$e]=$HOME/Descargas/
+
+[Extraction]
+openDestinationFolderAfterExtraction=true
+
+[General]
+LockSidebar=true
+ShowSidebar=true

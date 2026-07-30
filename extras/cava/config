@@ -1,0 +1,12 @@
+[color]
+gradient = 1
+gradient_count = 2
+gradient_color_1 = '#8B0000'
+gradient_color_2 = '#FF0000'
+
+[bar]
+bar_width = 2
+bar_spacing = 1
+
+[general]
+bars = 38

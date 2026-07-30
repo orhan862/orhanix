@@ -1,0 +1,9 @@
+# Flatpaks (aplicaciones)
+# Restaurar:  xargs -a flatpak.txt flatpak install -y flathub
+# Generado: 2026-07-30
+com.daidouji.oneko
+com.github.tchx84.Flatseal
+io.github.davidoc26.wallpaper_selector
+org.kde.krita
+org.vinegarhq.Sober
+xyz.xclicker.xclicker

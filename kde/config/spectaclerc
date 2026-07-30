@@ -1,0 +1,18 @@
+[Annotations]
+annotationToolType=4
+rectangleFillColor=255,0,0,0
+
+[General]
+ocrLanguages=afr
+
+[ImageSave]
+lastImageSaveAsLocation=file:///home/orhan/Imágenes/Capturas de pantalla/Captura de pantalla_20260707_185158.png
+lastImageSaveLocation=file:///home/orhan/dotfiles/docs/img/fastfetch.png
+translatedScreenshotsFolder=Capturas de pantalla
+
+[VideoSave]
+translatedScreencastsFolder=Videocapturas de pantalla
+
+[ViewerWindow]
+1920x1080 screen: Height=601
+1920x1080 screen: Width=1025

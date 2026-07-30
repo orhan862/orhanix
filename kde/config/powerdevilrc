@@ -1,0 +1,3 @@
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=8
+AutoSuspendIdleTimeoutSec=900

@@ -1,0 +1,30 @@
+orhan@OrhanDESK
+────────────────────────────────────────────
+  sistema
+  os  [10GCachyOS x86_64
+ 󰌢 kernel  [10GLinux 7.1.5-1-cachyos
+ 󰣪 init  [10Gsystemd 261.2-1-arch
+ 󰏖 pkgs  [10G1668 pacman · 17 flatpak
+  shell  [10Gbash 5.3.15
+ 󰅐 uptime  [10G53 mins
+
+  hardware
+ 󰇄 host  [10GVictus by HP Gaming Laptop 15-fb3xxx
+  cpu  [10GAMD Ryzen 5 8645HS (12) @ 5.02 GHz
+ 󰢮 gpu  [10GNVIDIA GeForce RTX 3050 6GB Laptop GPU [Discrete]
+ 󰢮 gpu  [10GAMD Radeon 760M Graphics [Integrated]
+ 󰍛 ram  [10G━━━━──────  6.6 GiB / 14.9 GiB (44%)
+ 󰓡 swap  [10G──────────  2.7 MiB / 14.9 GiB (0%)
+ 󰋊 disk  [10G━━━━━━━━──  391.7 GiB / 464.4 GiB (84%) - ext4
+ 󰁹 bat  [10G━━━━━━━━━━ 100% · AC Connected
+
+  escritorio
+ 󰧨 de  [10GKDE Plasma 6.7.3
+  wm  [10GKWin (Wayland)
+ 󰉼 tema  [10GBreeze (BlackGlass) [Qt]
+ 󰀻 icons  [10Gbreeze-dark [Qt]
+ 󰍹 pantalla  [10G1920x1080 @ 144 Hz
+  term  [10Gclaude
+
+   ● ● ● ● ● ● ● ●
+

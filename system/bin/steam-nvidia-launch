@@ -1,0 +1,3 @@
+#!/bin/bash
+# Lanzador de juegos Steam con RTX 3050 + GameMode
+exec prime-run gamemoderun "$@"

@@ -1,0 +1,30 @@
+[General]
+LastUsedVersion=210800
+
+[MainWindow]
+MenuBar=Disabled
+
+[Recent Files]
+File1[$e]=$HOME/Descargas/Saludo tcooal 2.png
+File10[$e]=$HOME/Descargas/SPOILER_565_sin_titulo_20260627223836.png
+File2[$e]=$HOME/Descargas/Blank Panel Manga Comic Strip.png
+File3[$e]=$HOME/Descargas/icon.png
+File4[$e]=$HOME/Descargas/Foldex-r2mod_cli-1.3.3/img/screen.png
+File5[$e]=$HOME/Imágenes/Capturas de pantalla/Captura de pantalla_20260514_220252.png
+File6[$e]=$HOME/Descargas/Orhan carton.png
+File7[$e]=$HOME/Imágenes/Capturas de pantalla/Captura de pantalla_20260629_164737.png
+File8[$e]=$HOME/Descargas/Orhan carton-Photoroom.png
+File9[$e]=$HOME/Imágenes/Capturas de pantalla/Captura de pantalla_20260629_170051.png
+Name1[$e]=Saludo tcooal 2.png
+Name10[$e]=SPOILER_565_sin_titulo_20260627223836.png
+Name2[$e]=Blank Panel Manga Comic Strip.png
+Name3[$e]=icon.png
+Name4[$e]=screen.png
+Name5[$e]=Captura de pantalla_20260514_220252.png
+Name6[$e]=Orhan carton.png
+Name7[$e]=Captura de pantalla_20260629_164737.png
+Name8[$e]=Orhan carton-Photoroom.png
+Name9[$e]=Captura de pantalla_20260629_170051.png
+
+[SideBar]
+InformationSplitterSizes=211,244

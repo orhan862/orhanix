@@ -1,0 +1,30 @@
+# Basura que backup.sh ya excluye, pero por si acaso entra a mano
+*.bak
+*.bak.*
+*.pre-*
+*.old
+*.orig
+*~
+*.tbcache
+__pycache__/
+
+# Nunca, bajo ningún concepto
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+*.gpg
+secrets*
+.env
+
+# Estado volátil que no es configuración
+fish_variables
+**/logs/
+**/crashes/
+**/backups/
+**/profiler_data/
+**/plugin_config/
+
+# Binarios que se recompilan
+system/bin/moonlit-settings
+system/bin/claude

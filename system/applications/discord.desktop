@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Discord
+Exec=nv-run /usr/bin/discord --password-store=basic --disable-accelerated-video-encode --disable-accelerated-video-decode
+Icon=discord
+Type=Application
+Categories=Network;InstantMessaging;
+StartupWMClass=discord
+PrefersNonDefaultGPU=true
+X-KDE-RunOnDiscreteGpu=true

@@ -1,0 +1,29 @@
+[Desktop Entry]
+DefaultProfile=Rojinegro.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+RememberWindowSize=false
+ShowMenuBarByDefault=false
+ShowWindowTitleOnTitleBar=true
+
+[MainWindow]
+MenuBar=Disabled
+
+[Notification Messages]
+CloseAllTabs=true
+
+[SaveHistory Settings]
+Recent URLs[$e]=file:$HOME
+
+[TabBar]
+CloseTabOnMiddleMouseButton=true
+ExpandTabWidth=false
+NewTabButton=true
+TabBarPosition=Top
+TabBarVisibility=ShowTabBarWhenNeeded
+
+[UiSettings]
+ColorScheme=

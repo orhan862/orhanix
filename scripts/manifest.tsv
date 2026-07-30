@@ -1,0 +1,130 @@
+# manifest.tsv — única fuente de verdad del repo.
+#
+# Formato:  <ruta en el repo>  <TAB>  <ruta relativa a $HOME  ó  ruta absoluta>
+#
+#   · backup.sh  copia  $HOME/<destino>  ->  repo/<ruta en el repo>
+#   · deploy.sh  copia  repo/<ruta>      ->  $HOME/<destino>
+#
+# Si una entrada no existe en el sistema simplemente se salta (no es un error),
+# así el mismo manifiesto sirve en una instalación nueva a medio montar.
+# Las líneas que empiezan por # y las vacías se ignoran.
+
+# ─── Hyprland ─────────────────────────────────────────────────────────────
+hyprland/hypr	.config/hypr
+
+# ─── Moonlit Shell (quickshell) ───────────────────────────────────────────
+moonlit-shell/quickshell	.config/quickshell
+moonlit-shell/moonlit	.config/moonlit
+
+# ─── Terminales ───────────────────────────────────────────────────────────
+terminals/kitty	.config/kitty
+terminals/alacritty	.config/alacritty
+terminals/fastfetch	.config/fastfetch
+terminals/konsole/konsolerc	.config/konsolerc
+terminals/konsole/share	.local/share/konsole
+
+# ─── Shell ────────────────────────────────────────────────────────────────
+shell/fish	.config/fish
+shell/starship.toml	.config/starship.toml
+
+# ─── Editores ─────────────────────────────────────────────────────────────
+editors/nvim	.config/nvim
+editors/micro/settings.json	.config/micro/settings.json
+editors/micro/bindings.json	.config/micro/bindings.json
+
+# ─── Extras del escritorio ────────────────────────────────────────────────
+extras/rofi	.config/rofi
+extras/cava	.config/cava
+extras/glava	.config/glava
+extras/eww	.config/eww
+extras/conky	.config/conky
+extras/MangoHud	.config/MangoHud
+
+# ─── Sistema / sesión ─────────────────────────────────────────────────────
+system/bin	.local/bin
+system/config/environment.d	.config/environment.d
+system/config/autostart	.config/autostart
+system/config/wireplumber	.config/wireplumber
+system/config/xdg-desktop-portal	.config/xdg-desktop-portal
+system/config/fontconfig	.config/fontconfig
+system/config/gtk-3.0	.config/gtk-3.0
+system/config/gtk-4.0	.config/gtk-4.0
+system/config/gtkrc	.config/gtkrc
+system/config/gtkrc-2.0	.config/gtkrc-2.0
+system/config/xsettingsd	.config/xsettingsd
+system/config/libinput-gestures.conf	.config/libinput-gestures.conf
+system/config/user-dirs.dirs	.config/user-dirs.dirs
+system/config/mimeapps.list	.config/mimeapps.list
+
+# Lanzadores retocados a mano para el PRIME offload de la NVIDIA (ver docs/HARDWARE.md).
+# El resto de .desktop de ~/.local/share/applications los genera Steam solo.
+system/applications/steam.desktop	.local/share/applications/steam.desktop
+system/applications/discord.desktop	.local/share/applications/discord.desktop
+system/applications/com.obsproject.Studio.desktop	.local/share/applications/com.obsproject.Studio.desktop
+system/applications/org.kde.kdenlive.desktop	.local/share/applications/org.kde.kdenlive.desktop
+system/applications/org.prismlauncher.PrismLauncher.desktop	.local/share/applications/org.prismlauncher.PrismLauncher.desktop
+system/applications/moonlit-settings.desktop	.local/share/applications/moonlit-settings.desktop
+system/applications/spotify.desktop	.local/share/applications/spotify.desktop
+
+# Sandbox de los flatpak (Sober va forzado a Wayland + NVIDIA aquí dentro).
+system/flatpak-overrides	.local/share/flatpak/overrides
+
+# Fuera de $HOME — deploy.sh pide sudo sólo para esto.
+system/etc/environment	/etc/environment
+system/etc/modprobe.d/nvidia-power.conf	/etc/modprobe.d/nvidia-power.conf
+system/etc/modprobe.d/v4l2loopback.conf	/etc/modprobe.d/v4l2loopback.conf
+system/etc/X11/xorg.conf.d/00-keyboard.conf	/etc/X11/xorg.conf.d/00-keyboard.conf
+
+# ─── KDE Plasma ───────────────────────────────────────────────────────────
+kde/config/kdeglobals	.config/kdeglobals
+kde/config/kwinrc	.config/kwinrc
+kde/config/kwinrulesrc	.config/kwinrulesrc
+kde/config/kwinoutputconfig.json	.config/kwinoutputconfig.json
+kde/config/kglobalshortcutsrc	.config/kglobalshortcutsrc
+kde/config/ksmserverrc	.config/ksmserverrc
+kde/config/ksplashrc	.config/ksplashrc
+kde/config/kcminputrc	.config/kcminputrc
+kde/config/plasmarc	.config/plasmarc
+kde/config/plasmashellrc	.config/plasmashellrc
+kde/config/plasmanotifyrc	.config/plasmanotifyrc
+kde/config/plasma-localerc	.config/plasma-localerc
+kde/config/plasmaparc	.config/plasmaparc
+kde/config/plasma-org.kde.plasma.desktop-appletsrc	.config/plasma-org.kde.plasma.desktop-appletsrc
+kde/config/plasma-workspace	.config/plasma-workspace
+kde/config/kdedefaults	.config/kdedefaults
+kde/config/menus	.config/menus
+kde/config/kmenueditrc	.config/kmenueditrc
+kde/config/dolphinrc	.config/dolphinrc
+kde/config/katerc	.config/katerc
+kde/config/kritarc	.config/kritarc
+kde/config/kdenliverc	.config/kdenliverc
+kde/config/gwenviewrc	.config/gwenviewrc
+kde/config/spectaclerc	.config/spectaclerc
+kde/config/arkrc	.config/arkrc
+kde/config/haruna	.config/haruna
+kde/config/powerdevilrc	.config/powerdevilrc
+kde/config/powermanagementprofilesrc	.config/powermanagementprofilesrc
+kde/config/systemmonitorrc	.config/systemmonitorrc
+kde/config/kiorc	.config/kiorc
+kde/config/trashrc	.config/trashrc
+kde/config/filetypesrc	.config/filetypesrc
+kde/config/baloofilerc	.config/baloofilerc
+kde/config/bluedevilglobalrc	.config/bluedevilglobalrc
+kde/config/ktimezonedrc	.config/ktimezonedrc
+kde/config/kwalletrc	.config/kwalletrc
+kde/config/kactivitymanagerdrc	.config/kactivitymanagerdrc
+kde/config/discoverrc	.config/discoverrc
+kde/config/Trolltech.conf	.config/Trolltech.conf
+kde/config/QtProject.conf	.config/QtProject.conf
+kde/share/color-schemes	.local/share/color-schemes
+
+# ─── Streaming ────────────────────────────────────────────────────────────
+# OBS: sólo perfiles y escenas. Las claves de emisión se limpian en backup.sh.
+streaming/obs/basic	.config/obs-studio/basic
+streaming/obs/global.ini	.config/obs-studio/global.ini
+streaming/overlays	obs-overlays
+
+# ─── Fondos y fuentes ─────────────────────────────────────────────────────
+wallpapers/collection	Imágenes/Wallpapers
+wallpapers/plasma	.local/share/wallpapers
+fonts/local	.local/share/fonts

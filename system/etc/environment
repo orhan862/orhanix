@@ -1,0 +1,5 @@
+ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# Force KWin (Aquamarine backend) to use AMD iGPU for the compositor.
+# card1=NVIDIA, card2=AMD — verified via /sys/class/drm.
+AQ_DRM_DEVICES=/dev/dri/card2

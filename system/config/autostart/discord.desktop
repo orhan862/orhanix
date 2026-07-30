@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/bin/discord --password-store=basic --disable-accelerated-video-encode --disable-accelerated-video-decode
+Hidden=false
+NoDisplay=false
+Name=Discord
+Icon=/home/orhan/.config/discord/app-1.0.150/discord.png
+Comment=Text and voice chat for gamers.
+X-GNOME-Autostart-enabled=true

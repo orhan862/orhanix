@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Overlay</title>
+<style>
+  /* ============================================================
+     CHAT OVERLAY para OBS — Twitch + YouTube
+     Configuración por parámetros de URL (ver README abajo).
+     ============================================================ */
+
+  :root {
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    --size: 20px;                 /* sobreescrito por ?size= */
+    --gap: 8px;
+    --card-bg: linear-gradient(180deg, rgba(17,17,24,0.84), rgba(9,9,14,0.90));
+    --card-border: rgba(255,255,255,0.09);
+    --text: #F4F2FA;
+    --meta: rgba(255,255,255,0.6);
+    --twitch: #A970FF;
+    --youtube: #FF524A;
+    --tiktok: #29E7DC;
+    --other: #6EA8FF;
+    --shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.95);
+    --lifetime: 45s;              /* sobreescrito por ?lifetime= */
+    --fade: 900ms;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: transparent;      /* OBS lo hace transparente */
+    overflow: hidden;
+    font-family: var(--font);
+    font-size: var(--size);
+  }
+
+  /* Contenedor anclado a una esquina. La clase de posición fija
+     los offsets y la dirección de apilado. */
+  #chat {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    width: min(30rem, 34vw);
+    max-height: 92vh;
+    padding: 12px;
+    overflow: hidden;
+  }
+  #chat.bottom-left  { left: 0;  bottom: 0; justify-content: flex-end; }
+  #chat.bottom-right { right: 0; bottom: 0; justify-content: flex-end; align-items: flex-end; }
+  #chat.top-left     { left: 0;  top: 0;    justify-content: flex-start; }
+  #chat.top-right    { right: 0; top: 0;    justify-content: flex-start; align-items: flex-end; }
+
+  .msg {
+    position: relative;
+    max-width: 100%;
+    padding: 8px 12px 8px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    border-left-width: 3px;
+    color: var(--text);
+    line-height: 1.34;
+    text-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    /* animación de entrada */
+    animation: enter 360ms cubic-bezier(.2,.8,.2,1) both;
+    transition: opacity var(--fade) ease, transform var(--fade) ease,
+                margin var(--fade) ease, max-height var(--fade) ease,
+                padding var(--fade) ease;
+  }
+  #chat.bottom-right .msg, #chat.top-right .msg { border-left-width: 1px; border-right-width: 3px; }
+
+  .msg.twitch  { border-left-color: var(--twitch); }
+  .msg.youtube { border-left-color: var(--youtube); }
+  .msg.tiktok  { border-left-color: var(--tiktok); }
+  .msg.other   { border-left-color: var(--other); }
+  #chat.bottom-right .msg.twitch,  #chat.top-right .msg.twitch  { border-right-color: var(--twitch); }
+  #chat.bottom-right .msg.youtube, #chat.top-right .msg.youtube { border-right-color: var(--youtube); }
+  #chat.bottom-right .msg.tiktok,  #chat.top-right .msg.tiktok  { border-right-color: var(--tiktok); }
+  #chat.bottom-right .msg.other,   #chat.top-right .msg.other   { border-right-color: var(--other); }
+
+  .msg .head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+    vertical-align: baseline;
+  }
+  .msg .badge {
+    display: inline-block;
+    width: 0.82em; height: 0.82em;
+    border-radius: 3px;
+    flex: none;
+    position: relative; top: 0.06em;
+  }
+  .msg.twitch  .badge { background: var(--twitch); }
+  .msg.youtube .badge { background: var(--youtube); }
+  .msg.tiktok  .badge { background: var(--tiktok); }
+  .msg.other   .badge { background: var(--other); }
+
+  .msg .name {
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+  .msg .sep { color: var(--meta); font-weight: 700; margin: 0 2px; }
+  .msg .body { font-weight: 500; }
+
+  .msg .emote {
+    height: 1.35em;
+    vertical-align: middle;
+    margin: -0.2em 1px;
+  }
+
+  /* salida: se desvanece y colapsa suavemente antes de eliminarse */
+  .msg.leaving {
+    opacity: 0;
+    transform: translateX(var(--leave-x, -14px)) scale(0.97);
+    max-height: 0 !important;
+    margin-top: calc(var(--gap) * -1) !important;
+    padding-top: 0; padding-bottom: 0;
+    pointer-events: none;
+  }
+  #chat.bottom-right .msg.leaving, #chat.top-right .msg.leaving { --leave-x: 14px; }
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+
+  /* estado de conexión discreto (esquina) */
+  #status {
+    position: fixed; bottom: 4px; left: 6px;
+    font-size: 11px; color: rgba(255,255,255,0.35);
+    text-shadow: var(--shadow); font-family: var(--font);
+    pointer-events: none; user-select: none;
+    transition: opacity 2s ease; opacity: 1;
+  }
+  #status.ok { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .msg { animation: none; }
+    .msg, #status { transition: opacity var(--fade) ease; }
+  }
+</style>
+</head>
+<body>
+  <div id="chat" class="bottom-left"></div>
+  <div id="status">conectando…</div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN
+   Se lee de los parámetros de la URL para no tener que editar el archivo.
+
+   Ejemplo de URL en la Fuente de navegador de OBS:
+   file:///home/orhan/obs-overlays/chat-overlay.html?twitch=TU_CANAL&position=bottom-left&size=20&lifetime=45&max=25
+
+   Parámetros:
+     twitch    = nombre de tu canal de Twitch (sin #). Chat anónimo, sin login.
+     position  = bottom-left | bottom-right | top-left | top-right
+     size      = tamaño de fuente en px (por defecto 20)
+     lifetime  = segundos que dura un mensaje antes de desvanecerse (por defecto 45)
+     max       = máximo de mensajes en pantalla a la vez (por defecto 25)
+     emotes    = 1 para mostrar emotes de Twitch, 0 para solo texto (por defecto 1)
+
+     -- YouTube + TikTok (RECOMENDADO): Social Stream Ninja --
+     ssn       = ID de sesión de Social Stream Ninja. GRATIS e ILIMITADO, sin API ni cuota.
+                 Trae YouTube, TikTok y más (Twitch se mantiene por IRC nativo para evitar
+                 duplicados). Requiere tener SSN capturando tu chat (extensión o app).
+                 Cómo: en socialstream.ninja generas una sesión, activas en Ajustes →
+                 Mechanics "Enable remote API control" y "Send chat messages to API server".
+
+     -- YouTube alternativo (solo API oficial, con cuota, vídeo fijo) --
+     yt_key    = clave de API de YouTube Data v3
+     yt_video  = ID del vídeo del directo (el de watch?v=XXXX). Cambia en cada directo.
+   ===================================================================== */
+
+const P = new URLSearchParams(location.search);
+const CFG = {
+  twitch:   (P.get('twitch') || '').trim().toLowerCase().replace(/^#/, ''),
+  position: P.get('position') || 'bottom-left',
+  size:     parseInt(P.get('size') || '20', 10),
+  lifetime: parseFloat(P.get('lifetime') || '45') * 1000,
+  max:      parseInt(P.get('max') || '25', 10),
+  emotes:   P.get('emotes') !== '0',
+  ssn:      (P.get('ssn') || '').trim(),
+  ssnServer: (P.get('ssn_server') || 'wss://io.socialstream.ninja').trim().replace(/\/$/, ''),
+  ytKey:    (P.get('yt_key') || '').trim(),
+  ytVideo:  (P.get('yt_video') || '').trim(),
+};
+
+const chat = document.getElementById('chat');
+const statusEl = document.getElementById('status');
+chat.className = ['bottom-left','bottom-right','top-left','top-right'].includes(CFG.position)
+  ? CFG.position : 'bottom-left';
+document.documentElement.style.setProperty('--size', CFG.size + 'px');
+document.documentElement.style.setProperty('--lifetime', (CFG.lifetime/1000) + 's');
+
+const atTop = chat.className.startsWith('top');
+let liveCount = 0;
+
+function setStatus(text, ok) {
+  statusEl.textContent = text;
+  statusEl.classList.toggle('ok', !!ok);
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+}
+
+/* ---------- Ciclo de vida de un mensaje ---------- */
+// Sube el brillo de un color hex hasta un mínimo legible sobre fondo oscuro.
+function brighten(hex, minL) {
+  let h = hex.replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  let r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  const lum = (0.2126*r + 0.7152*g + 0.0722*b) / 255;
+  if (lum < minL) {
+    const k = (minL - lum) / (1 - lum);      // mezcla hacia blanco
+    r = Math.round(r + (255-r)*k); g = Math.round(g + (255-g)*k); b = Math.round(b + (255-b)*k);
+  }
+  return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+}
+
+const DEFAULT_NAME_COLOR = '#C9B8FF';
+
+function addMessage({ platform, name, color, bodyHTML }) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + platform;
+
+  let safeColor = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color || '')
+    ? brighten(color, 0.42) : DEFAULT_NAME_COLOR;
+  const nameStyle = ` style="color:${safeColor}"`;
+
+  el.innerHTML =
+    `<span class="head"><span class="badge"></span>` +
+    `<span class="name"${nameStyle}>${escapeHTML(name)}</span>` +
+    `<span class="sep">:</span></span>` +
+    `<span class="body">${bodyHTML}</span>`;
+
+  // insertar según la esquina: abajo => append (nuevos abajo);
+  // arriba => prepend (nuevos arriba)
+  if (atTop) chat.insertBefore(el, chat.firstChild);
+  else chat.appendChild(el);
+  liveCount++;
+
+  // recorte por cantidad: elimina el más viejo si superamos el máximo
+  while (liveCount > CFG.max) {
+    const oldest = atTop ? chat.lastElementChild : chat.firstElementChild;
+    if (!oldest) break;
+    removeMessage(oldest, true);
+  }
+
+  // temporizador de vida: desvanecer y eliminar
+  el._timer = setTimeout(() => removeMessage(el, false), CFG.lifetime);
+}
+
+function removeMessage(el, immediate) {
+  if (el._removing) return;
+  el._removing = true;
+  if (el._timer) clearTimeout(el._timer);
+  liveCount--;
+  el.style.maxHeight = el.offsetHeight + 'px';   // fija altura para poder colapsar
+  void el.offsetHeight;                           // reflow
+  requestAnimationFrame(() => el.classList.add('leaving'));
+  const ms = immediate ? 450 : 950;
+  setTimeout(() => el.remove(), ms);
+}
+
+/* =====================================================================
+   TWITCH — IRC sobre WebSocket, conexión anónima (solo lectura)
+   ===================================================================== */
+function connectTwitch() {
+  if (!CFG.twitch) { return; }
+  let ws, reconnectDelay = 1000, pingTimer;
+
+  function open() {
+    ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443');
+
+    ws.onopen = () => {
+      reconnectDelay = 1000;
+      ws.send('CAP REQ :twitch.tv/tags twitch.tv/commands');
+      ws.send('NICK justinfan' + Math.floor(Math.random() * 899999 + 100000));
+      ws.send('JOIN #' + CFG.twitch);
+      setStatus('Twitch: ' + CFG.twitch, true);
+      clearInterval(pingTimer);
+      pingTimer = setInterval(() => { try { ws.send('PING'); } catch (e) {} }, 60000);
+    };
+
+    ws.onmessage = (ev) => {
+      // pueden llegar varias líneas IRC en un frame
+      ev.data.split('\r\n').forEach(line => {
+        if (!line) return;
+        if (line.startsWith('PING')) { ws.send('PONG :tmi.twitch.tv'); return; }
+        handleTwitchLine(line);
+      });
+    };
+
+    ws.onclose = () => {
+      clearInterval(pingTimer);
+      setStatus('Twitch desconectado, reintentando…', false);
+      setTimeout(open, reconnectDelay);
+      reconnectDelay = Math.min(reconnectDelay * 2, 15000);
+    };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+  open();
+}
+
+function parseTags(raw) {
+  const tags = {};
+  raw.slice(1).split(';').forEach(kv => {
+    const i = kv.indexOf('=');
+    tags[kv.slice(0, i)] = kv.slice(i + 1);
+  });
+  return tags;
+}
+
+function handleTwitchLine(line) {
+  let tags = {};
+  let rest = line;
+  if (line[0] === '@') {
+    const sp = line.indexOf(' ');
+    tags = parseTags(line.slice(0, sp));
+    rest = line.slice(sp + 1);
+  }
+  // :nick!nick@nick.tmi.twitch.tv PRIVMSG #canal :mensaje
+  const m = rest.match(/^:([^!]+)![^ ]+ PRIVMSG #[^ ]+ :([\s\S]*)$/);
+  if (!m) return;
+
+  const login = m[1];
+  const text = m[2].replace(/[]/g, '').replace(/^ACTION /, '');
+  const name = tags['display-name'] && tags['display-name'].trim() ? tags['display-name'] : login;
+  const color = tags['color'] || null;
+
+  const bodyHTML = CFG.emotes && tags['emotes']
+    ? renderWithEmotes(text, tags['emotes'])
+    : escapeHTML(text);
+
+  addMessage({ platform: 'twitch', name, color, bodyHTML });
+}
+
+/* Sustituye los rangos de emotes (índices por punto de código) por <img>.
+   Formato del tag: emotes=25:0-4,12-16/1902:6-10 */
+function renderWithEmotes(text, emoteTag) {
+  const chars = Array.from(text);          // por puntos de código Unicode
+  const marks = new Array(chars.length).fill(null);
+
+  emoteTag.split('/').forEach(group => {
+    const [id, ranges] = group.split(':');
+    if (!ranges) return;
+    ranges.split(',').forEach(r => {
+      const [a, b] = r.split('-').map(Number);
+      if (isNaN(a) || isNaN(b)) return;
+      marks[a] = { id, end: b };
+      for (let i = a + 1; i <= b; i++) marks[i] = 'skip';
+    });
+  });
+
+  let out = '';
+  for (let i = 0; i < chars.length; i++) {
+    const mk = marks[i];
+    if (mk === 'skip') continue;
+    if (mk && typeof mk === 'object') {
+      const url = `https://static-cdn.jtvnw.net/emoticons/v2/${mk.id}/default/dark/1.0`;
+      out += `<img class="emote" src="${url}" alt="" loading="lazy">`;
+    } else {
+      out += escapeHTML(chars[i]);
+    }
+  }
+  return out;
+}
+
+/* =====================================================================
+   SOCIAL STREAM NINJA — recibe YouTube / TikTok / etc. por WebSocket.
+   Gratis e ilimitado (no usa la API de YouTube). Canal 4 = mensajes de chat.
+   ===================================================================== */
+
+// Limpia HTML de terceros: conserva emotes (<img>, <span>, <b>, <i>, <emoji>)
+// pero elimina scripts, iframes y cualquier atributo de evento o javascript:.
+const ALLOWED_TAGS = new Set(['IMG','SPAN','B','I','EM','STRONG','BR','DIV']);
+function sanitizeHTML(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  const walk = (node) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 1) { // elemento
+        if (!ALLOWED_TAGS.has(n.tagName)) { n.replaceWith(document.createTextNode(n.textContent)); return; }
+        [...n.attributes].forEach(a => {
+          const name = a.name.toLowerCase();
+          const val = a.value.trim().toLowerCase();
+          const ok = (n.tagName === 'IMG' && (name === 'src' || name === 'alt' || name === 'class'))
+                  || (name === 'class');
+          if (!ok || val.startsWith('javascript:')) n.removeAttribute(a.name);
+        });
+        if (n.tagName === 'IMG') { n.classList.add('emote'); n.setAttribute('loading','lazy'); }
+        walk(n);
+      } else if (n.nodeType !== 3) {
+        n.remove(); // comentarios, etc.
+      }
+    });
+  };
+  walk(tpl.content);
+  return tpl.innerHTML;
+}
+
+function platformClass(type) {
+  const t = (type || '').toLowerCase();
+  if (t.includes('youtube')) return 'youtube';
+  if (t.includes('twitch'))  return 'twitch';
+  if (t.includes('tiktok'))  return 'tiktok';
+  return 'other';
+}
+
+function connectSSN() {
+  if (!CFG.ssn) return;
+  let ws, delay = 1000;
+
+  function open() {
+    const url = `${CFG.ssnServer}/join/${encodeURIComponent(CFG.ssn)}/4`;
+    ws = new WebSocket(url);
+
+    ws.onopen = () => { delay = 1000; setStatus('Chat conectado (SSN)', true); };
+
+    ws.onmessage = (ev) => {
+      let data;
+      try { data = JSON.parse(ev.data); } catch (e) { return; }
+      (Array.isArray(data) ? data : [data]).forEach(handleSSN);
+    };
+
+    ws.onclose = () => {
+      setStatus('SSN desconectado, reintentando…', false);
+      setTimeout(open, delay);
+      delay = Math.min(delay * 2, 15000);
+    };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+  open();
+}
+
+function handleSSN(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.chatmessage === undefined && !m.chatname) return;  // frames de control
+
+  const platform = platformClass(m.type);
+  // Twitch ya entra por IRC nativo: descartamos su copia de SSN para no duplicar
+  if (platform === 'twitch' && CFG.twitch) return;
+
+  const name = (m.chatname || '').toString();
+  const raw = (m.chatmessage == null ? '' : String(m.chatmessage));
+  const bodyHTML = m.textonly ? escapeHTML(raw) : sanitizeHTML(raw);
+  if (!name && !bodyHTML.trim()) return;
+
+  addMessage({ platform, name, color: m.nameColor || null, bodyHTML });
+}
+
+/* =====================================================================
+   YOUTUBE — Data API v3 (alternativa, con cuota). Requiere yt_video + yt_key.
+   Obtiene el liveChatId del vídeo y hace polling de mensajes.
+   ===================================================================== */
+function connectYouTube() {
+  if (!CFG.ytVideo || !CFG.ytKey) return;
+  const API = 'https://www.googleapis.com/youtube/v3';
+
+  async function getLiveChatId() {
+    const url = `${API}/videos?part=liveStreamingDetails&id=${CFG.ytVideo}&key=${CFG.ytKey}`;
+    const r = await fetch(url);
+    const j = await r.json();
+    const item = j.items && j.items[0];
+    return item && item.liveStreamingDetails && item.liveStreamingDetails.activeLiveChatId;
+  }
+
+  async function poll(liveChatId, pageToken) {
+    let url = `${API}/liveChat/messages?liveChatId=${liveChatId}` +
+              `&part=snippet,authorDetails&maxResults=50&key=${CFG.ytKey}`;
+    if (pageToken) url += `&pageToken=${pageToken}`;
+    let interval = 6000;
+    try {
+      const r = await fetch(url);
+      const j = await r.json();
+      if (j.error) { setStatus('YouTube: error de API (¿cuota/clave?)', false); return; }
+      // en la primera vuelta no mostramos el historial acumulado
+      const showAll = pageToken !== undefined;
+      (j.items || []).forEach(it => {
+        if (!showAll) return;
+        const s = it.snippet, a = it.authorDetails;
+        if (!s || s.type !== 'textMessageEvent') return;
+        addMessage({
+          platform: 'youtube',
+          name: a.displayName,
+          color: a.isChatModerator ? '#5E84F1' : (a.isChatOwner ? '#FFD24A' : null),
+          bodyHTML: escapeHTML(s.displayMessage || ''),
+        });
+      });
+      interval = Math.max(3000, j.pollingIntervalMillis || 6000);
+      setTimeout(() => poll(liveChatId, j.nextPageToken), interval);
+    } catch (e) {
+      setTimeout(() => poll(liveChatId, pageToken), 8000);
+    }
+  }
+
+  getLiveChatId().then(id => {
+    if (!id) { setStatus('YouTube: no hay directo activo en ese vídeo', false); return; }
+    // primera llamada sin token => carga historial sin pintarlo
+    poll(id);
+  }).catch(() => setStatus('YouTube: no se pudo conectar', false));
+}
+
+/* ---------- Arranque ---------- */
+if (!CFG.twitch && !CFG.ssn && !(CFG.ytVideo && CFG.ytKey)) {
+  setStatus('Añade ?twitch=TU_CANAL (y/o ?ssn=SESION) a la URL', false);
+} else {
+  connectTwitch();
+  connectSSN();
+  connectYouTube();
+}
+</script>
+</body>
+</html>

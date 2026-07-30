@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Kdenlive
+Comment=Video editor
+Type=Application
+Terminal=false
+Exec=nv-run kdenlive %F
+Icon=kdenlive
+Categories=AudioVideo;VideoEditor;Qt;KDE;
+MimeType=application/x-kdenlive;video/mlt-playlist;
+StartupWMClass=kdenlive
+PrefersNonDefaultGPU=true
+X-KDE-RunOnDiscreteGpu=true

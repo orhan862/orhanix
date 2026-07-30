@@ -1,0 +1,12 @@
+[Context]
+sockets=wayland;!x11;
+devices=input;
+filesystems=xdg-run/app/com.discordapp.Discord:create;xdg-run/discord-ipc-0;
+
+[Environment]
+__NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+__VK_LAYER_NV_optimus=NVIDIA_only
+SDL_VIDEODRIVER=wayland
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+__NV_PRIME_RENDER_OFFLOAD=1
+GDK_BACKEND=wayland

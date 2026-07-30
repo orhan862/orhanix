@@ -1,0 +1,80 @@
+{
+  "accent": "#e11835",
+  "archLogoColor": "#e11835",
+  "flavor": "mocha",
+  "barStyle": "islands",
+  "barPosition": "top",
+  "barOpacity": 0.52,
+  "clock24h": true,
+  "showUpdates": false,
+  "showTemp": false,
+  "showBattery": true,
+  "showRecording": true,
+  "showNetworkName": true,
+  "dockEnabled": true,
+  "dockAutohide": true,
+  "dockIconSize": 44,
+  "dockApps": [
+    "brave-browser",
+    "org.kde.konsole",
+    "org.kde.dolphin",
+    "discord",
+    "steam",
+    "com.obsproject.Studio"
+  ],
+  "toastDuration": 4200,
+  "maxToasts": 4,
+  "toastPosition": "auto",
+  "wallpaperDir": "~/Imágenes/Wallpapers",
+  "powerProfile": "schedutil",
+  "powerPersist": false,
+  "wallustEnabled": false,
+  "wallustMode": "accent",
+  "rofiAccent": "#e11835",
+  "palette": {
+    "crust": "#070003",
+    "mantle": "#0b0005",
+    "base": "#110609",
+    "surface0": "#1e0b11",
+    "surface1": "#2c1219",
+    "surface2": "#3a1821",
+    "overlay0": "#5a2731",
+    "overlay1": "#7c3742",
+    "overlay2": "#9c4954",
+    "subtext0": "#c98a93",
+    "subtext1": "#e2b6bc",
+    "text": "#f6e2e4"
+  },
+  "hyprland": {
+    "rounding": 10,
+    "activeOpacity": 1,
+    "inactiveOpacity": 0.92,
+    "gapsIn": 3,
+    "gapsOut": 8,
+    "borderSize": 2,
+    "borderOverride": false,
+    "borderActive": "#cba6f7",
+    "borderInactive": "#45475a",
+    "blurEnabled": true,
+    "blurSize": 4,
+    "shadowEnabled": true,
+    "animEnabled": true
+  },
+  "keybinds": {
+    "close": {
+      "combo": "SUPER, W"
+    },
+    "float": {
+      "combo": "SUPER, P"
+    },
+    "fullscreen": {
+      "combo": "SUPER, F"
+    },
+    "launcher": {
+      "combo": "SUPER, Space"
+    },
+    "terminal": {
+      "combo": "SUPER, Q"
+    }
+  }
+}

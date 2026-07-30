@@ -1,0 +1,5 @@
+[Libinput][1267][12826][ELAN07FB:00 04F3:321A Touchpad]
+PointerAcceleration=0.200
+
+[Mouse]
+cursorTheme=Vimix-cursors
