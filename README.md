@@ -1,9 +1,9 @@
 <div align="center">
 
-# 🔻 rojinegro
+# 🔻 orhanix
 
 **Mi escritorio entero, en un sitio.**
-CachyOS · Hyprland + Moonlit Shell · KDE Plasma · tema rojo escarlata sobre negro
+CachyOS · Hyprland + Moonlit Shell · KDE Plasma · tema **rojinegro**: escarlata sobre negro
 
 ![CachyOS](https://img.shields.io/badge/CachyOS-e11835?style=flat-square&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.56-a8122a?style=flat-square)
@@ -72,7 +72,7 @@ Los dos comparten la misma paleta: escarlata `#e11835` sobre negro `#110609`.
 ## Cómo se usa
 
 ```bash
-git clone https://github.com/<tu-usuario>/rojinegro.git ~/dotfiles
+git clone git@github.com:orhan862/orhanix.git ~/dotfiles
 cd ~/dotfiles
 
 ./scripts/deploy.sh --dry      # ver qué se sobrescribiría (hazlo siempre primero)
@@ -102,7 +102,7 @@ El orden completo para una instalación desde cero está en
 ## Estructura
 
 ```
-rojinegro/
+orhanix/
 │
 ├── hyprland/          Hyprland en Lua (0.56): hyprland.lua, desktop.lua,
 │                      hyprlock, hypridle y el script de bloqueo
